@@ -1,0 +1,21 @@
+# 数据库连接的相关配置
+spring:
+  datasource:
+    # driver是jdbc的驱动，用来告诉程序使用什么来与数据库进行连接
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    #    url
+    url: jdbc:mysql://localhost:3306/zyydb
+    username: root
+    password: 123456
+
+  # 自动执行SQL脚本配置
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen3:0.6b
